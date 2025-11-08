@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>読解速度測定 結果</title>
+  <style>
+    body {
+      font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.8;
+      background-color: #f7f7f7;
+      text-align: left;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .box {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+    a.button-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    a.button-link:hover {
+      opacity: 0.9;
+    }
+    .center {
+      text-align: center;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+<h1>読解速度 測定結果</h1>
+
+<div class="box" id="resultBox">
+  <!-- JSで結果を埋め込み -->
+</div>
+
+<div class="box">
+  <p>読解速度の測定が終わったら、下記リンク先のシートを開き、<br>
+  <strong>自分の名前の行に結果の入力</strong>をお願いします。</p>
+  <a
+    class="button-link"
+    href="https://kitm365-my.sharepoint.com/:x:/g/personal/c1204650_st_kanazawa-it_ac_jp/Ebb3moGhX5ZIt1eSkeSegrYBgd6xBbhFT-E4ZuwyK880qQ?e=KMSzJE"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    ▶ 記録用スプレッドシートを開く
+  </a>
+</div>
+
+<div class="center">
+  <a href="index.html" class="button-link" style="background:#6b7280;">
+    ← もう一度計測する
+  </a>
+</div>
+
+<script>
+  // クエリパラメータから結果を取得して表示
+  const params = new URLSearchParams(window.location.search);
+  const sec = params.get('sec');
+  const chars = params.get('chars');
+  const cpm = params.get('cpm');
+
+  const box = document.getElementById('resultBox');
+
+  if (sec && chars && cpm) {
+    box.innerHTML = `
+      読解速度：${cpm} 文字/分
+    `;
+  } else {
+    box.innerHTML = `
+      測定結果の情報が見つかりません。<br>
+      お手数ですが、もう一度測定ページからやり直してください。
+    `;
+  }
+</script>
+</body>
+</html>
